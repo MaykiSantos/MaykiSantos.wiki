@@ -35,20 +35,8 @@ Agora vamos configurar o nosso .service usando o systemd. Já dentro do sistema 
 
 Dentro do arquivo .service criado cole o seguinte código.
 
-~~~
-[Unit]
-Description=API_alura_challenge-V1
-After=syslog.target
+![](https://raw.githubusercontent.com/MaykiSantos/MaykiSantos/main/img/codigo.JPG)
 
-[Service]
-User=root
-ExecStart=/opt/projetoSpring/API_alura_challenge-V1.jar --spring.profiles.active=prod
-EnvironmentFile=/opt/projetoSpring/variaveisApiAlura
-SuccessExitStatus=143
-
-[Install]
-WantedBy=multi-user.target
-~~~
 Os campos destacados em devem ser alterados para que correspondam ao seu projeto.
 
 > * **Description -** deve ser adicionado uma breve descrição para identificar o seu projeto
@@ -74,7 +62,7 @@ Agora execute o comando
 systemctl enable ApiAluraChallenge.service
 ~~~
 
-O campo em destacado deve ter o mesmo nome do arquivo .service que você criou. Esse comando serve para habilitar a inicialização do serviço sempre que a máquina virtual for iniciada. Execute o comando a baixo para inicializar o serviço
+O valor de _"ApiAluraChallenge.service"_ deve ter o mesmo nome do arquivo .service que você criou. Esse comando serve para habilitar a inicialização do serviço sempre que a máquina virtual for iniciada. Execute o comando a baixo para inicializar o serviço
 
 ~~~
 systemctl start ApiAluraChallenge.service
